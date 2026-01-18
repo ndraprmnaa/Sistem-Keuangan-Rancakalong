@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3B82F6">
+    <meta name="description" content="Sistem Keuangan PDAM Kampung - Mudah, Praktis, Bisa Offline">
+    <title>Keuangan PDAM</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlBEQU0gS2V1YW5nYW4gS2FtcHVuZyIsCiAgInNob3J0X25hbWUiOiAiUERBTSIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsCiAgInRoZW1lX2NvbG9yIjogIiMzQjgyRjYiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzE5MicgaGVpZ2h0PScxOTInJTNFJTNDcmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5MicgZmlsbD0nJTIzM0I4MkY2Jy8lM0UlM0N0ZXh0IHg9JzUwJTI1JyB5PSc1MCUyNScgZm9udC1zaXplPSc4MCcgZmlsbD0nd2hpdGUnIGZvbnQtZmFtaWx5PSdBcmlhbCcgdGV4dC1hbmNob3I9J21pZGRsZScgZHk9Jy4zZW0nJTNFUCUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyUzRSUzQ3JlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIGZpbGw9JyUyMzNCODJGNicvJTNFJTNDdGV4dCB4PSc1MCUyNScgeT0nNTAlMjUnIGZvbnQtc2l6ZT0nMjQwJyBmaWxsPSd3aGl0ZScgZm9udC1mYW1pbHk9J0FyaWFsJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkeT0nLjNlbSclM0VQJTNDL3RleHQlM0UlM0Mvc3ZnJTNFIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfQogIF0KfQ==">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Crect width='192' height='192' fill='%233B82F6'/%3E%3Ctext x='50%25' y='50%25' font-size='80' fill='white' font-family='Arial' text-anchor='middle' dy='.3em'%3EP%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f9fafb; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+        .header { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 24px; }
+        .header h1 { color: #3B82F6; font-size: 28px; margin-bottom: 8px; }
+        .header p { color: #6B7280; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .stat-card { padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); color: white; }
+        .stat-card.green { background: #10B981; }
+        .stat-card.red { background: #EF4444; }
+        .stat-card.blue { background: #3B82F6; }
+        .stat-card p { font-size: 14px; opacity: 0.9; margin-bottom: 4px; }
+        .stat-card h2 { font-size: 32px; font-weight: bold; }
+        .card { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 24px; }
+        .tabs { display: flex; border-bottom: 1px solid #E5E7EB; overflow-x: auto; }
+        .tab { flex: 1; padding: 16px; text-align: center; cursor: pointer; border: none; background: none; font-size: 16px; font-weight: 500; color: #6B7280; white-space: nowrap; min-width: 120px; }
+        .tab.active { background: #3B82F6; color: white; }
+        .tab:hover:not(.active) { background: #F9FAFB; }
+        .content { padding: 24px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-weight: 500; color: #374151; margin-bottom: 4px; font-size: 14px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 16px; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #3B82F6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 6px; font-size: 16px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background: #3B82F6; color: white; }
+        .btn-primary:hover { background: #2563EB; }
+        .btn-success { background: #10B981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-danger { background: #EF4444; color: white; padding: 8px; }
+        .btn-danger:hover { background: #DC2626; }
+        table { width: 100%; border-collapse: collapse; }
+        table th, table td { padding: 12px; text-align: left; border: 1px solid #E5E7EB; }
+        table th { background: #F9FAFB; font-weight: 600; }
+        table tr:hover { background: #F9FAFB; }
+        .transaction-item { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: #F9FAFB; border-radius: 8px; margin-bottom: 8px; }
+        .transaction-item:hover { background: #F3F4F6; }
+        .badge { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; display: inline-block; }
+        .badge.green { background: #D1FAE5; color: #065F46; }
+        .badge.red { background: #FEE2E2; color: #991B1B; }
+        .info-box { background: #EFF6FF; border-left: 4px solid #3B82F6; padding: 16px; border-radius: 4px; }
+        .info-box h3 { color: #1E40AF; font-size: 16px; margin-bottom: 8px; }
+        .info-box ul { color: #1E3A8A; font-size: 14px; line-height: 1.8; }
+        .info-box li { margin-bottom: 4px; }
+        .install-banner { background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 24px; text-align: center; display: none; }
+        .install-banner.show { display: block; }
+        .install-banner button { background: white; color: #667EEA; border: none; padding: 12px 32px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 12px; }
+        .year-selector { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+        .year-selector select { padding: 8px 16px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px; }
+        .summary-card { background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); color: white; padding: 24px; border-radius: 8px; margin-bottom: 16px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+        .summary-item { background: rgba(255,255,255,0.2); padding: 16px; border-radius: 6px; }
+        .summary-item p { font-size: 12px; opacity: 0.9; margin-bottom: 4px; }
+        .summary-item h3 { font-size: 24px; font-weight: bold; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 24px; }
+            .stat-card h2 { font-size: 24px; }
+            table { font-size: 12px; }
+            table th, table td { padding: 8px; }
+            .transaction-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // PWA Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:application/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgKCkgPT4geyBzZWxmLnNraXBXYWl0aW5nKCk7IH0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgKCkgPT4geyBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBlID0+IHsgZS5yZXNwb25kV2l0aChmZXRjaChlLnJlcXVlc3QpKTsgfSk7')
+                .catch(err => console.log('SW registration failed'));
+        }
+
+        // Install Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installBanner').classList.add('show');
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choice) => {
+                    if (choice.outcome === 'accepted') {
+                        document.getElementById('installBanner').classList.remove('show');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+
+        // App Logic
+        let activeTab = 'transaksi';
+        let transaksi = JSON.parse(localStorage.getItem('pdam-transaksi') || '[]');
+        let selectedYear = new Date().getFullYear();
+
+        const kategoriList = ['Pendapatan', 'Kas Masjid', 'Listrik', 'Upah Kerja', 'Perbaikan'];
+        const bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        }
+
+        function formatAngka(angka) {
+            return angka.toLocaleString('id-ID');
+        }
+
+        function getTotalPendapatan() {
+            return transaksi.filter(t => t.kategori === 'Pendapatan').reduce((sum, t) => sum + t.nominal, 0);
+        }
+
+        function getTotalPengeluaran() {
+            return transaksi.filter(t => t.kategori !== 'Pendapatan').reduce((sum, t) => sum + t.nominal, 0);
+        }
+
+        function getSaldo() {
+            return getTotalPendapatan() - getTotalPengeluaran();
+        }
+
+        function getAvailableYears() {
+            const years = [...new Set(transaksi.map(t => new Date(t.tanggal).getFullYear()))];
+            return years.sort((a, b) => b - a);
+        }
+
+        function getRekapBulanan(year) {
+            const rekap = {};
+            const filteredTransaksi = year ? transaksi.filter(t => new Date(t.tanggal).getFullYear() === year) : transaksi;
+            
+            filteredTransaksi.forEach(t => {
+                const date = new Date(t.tanggal);
+                const bulan = bulanList[date.getMonth()];
+                if (!rekap[bulan]) {
+                    rekap[bulan] = { Pendapatan: 0, 'Kas Masjid': 0, Listrik: 0, 'Upah Kerja': 0, Perbaikan: 0 };
+                }
+                rekap[bulan][t.kategori] += t.nominal;
+            });
+            return rekap;
+        }
+
+        function getRekapTahunan(year) {
+            const filteredTransaksi = transaksi.filter(t => new Date(t.tanggal).getFullYear() === year);
+            const total = {
+                Pendapatan: 0,
+                'Kas Masjid': 0,
+                Listrik: 0,
+                'Upah Kerja': 0,
+                Perbaikan: 0
+            };
+            
+            filteredTransaksi.forEach(t => {
+                total[t.kategori] += t.nominal;
+            });
+            
+            const totalPendapatan = total.Pendapatan;
+            const totalPengeluaran = total['Kas Masjid'] + total.Listrik + total['Upah Kerja'] + total.Perbaikan;
+            const sisa = totalPendapatan - totalPengeluaran;
+            
+            return { ...total, totalPendapatan, totalPengeluaran, sisa };
+        }
+
+        function saveTransaksi() {
+            localStorage.setItem('pdam-transaksi', JSON.stringify(transaksi));
+        }
+
+        function tambahTransaksi() {
+            const tanggal = document.getElementById('tanggal').value;
+            const kategori = document.getElementById('kategori').value;
+            const nominal = parseFloat(document.getElementById('nominal').value);
+            const keterangan = document.getElementById('keterangan').value;
+
+            if (!nominal) {
+                alert('Nominal harus diisi!');
+                return;
+            }
+
+            transaksi.push({ id: Date.now(), tanggal, kategori, nominal, keterangan });
+            saveTransaksi();
+            document.getElementById('nominal').value = '';
+            document.getElementById('keterangan').value = '';
+            render();
+        }
+
+        function hapusTransaksi(id) {
+            if (confirm('Yakin ingin menghapus transaksi ini?')) {
+                transaksi = transaksi.filter(t => t.id !== id);
+                saveTransaksi();
+                render();
+            }
+        }
+
+        function exportCSV() {
+            const rekap = getRekapBulanan(selectedYear);
+            
+            // Header dengan format rapi
+            let csv = 'REKAP KEUANGAN PDAM KAMPUNG TAHUN ' + selectedYear + '\n';
+            csv += '='.repeat(80) + '\n\n';
+            csv += 'Bulan,Pendapatan,Kas Masjid,Listrik,Upah Kerja,Perbaikan,Sisa\n';
+            
+            let totalPendapatan = 0;
+            let totalKasMasjid = 0;
+            let totalListrik = 0;
+            let totalUpahKerja = 0;
+            let totalPerbaikan = 0;
+            let totalSisa = 0;
+            
+            // Data per bulan dengan format angka yang rapi
+            bulanList.forEach(bulan => {
+                if (rekap[bulan]) {
+                    const d = rekap[bulan];
+                    const sisa = d.Pendapatan - (d['Kas Masjid'] + d.Listrik + d['Upah Kerja'] + d.Perbaikan);
+                    
+                    csv += `${bulan},`;
+                    csv += `"${formatAngka(d.Pendapatan)}",`;
+                    csv += `"${formatAngka(d['Kas Masjid'])}",`;
+                    csv += `"${formatAngka(d.Listrik)}",`;
+                    csv += `"${formatAngka(d['Upah Kerja'])}",`;
+                    csv += `"${formatAngka(d.Perbaikan)}",`;
+                    csv += `"${formatAngka(sisa)}"\n`;
+                    
+                    totalPendapatan += d.Pendapatan;
+                    totalKasMasjid += d['Kas Masjid'];
+                    totalListrik += d.Listrik;
+                    totalUpahKerja += d['Upah Kerja'];
+                    totalPerbaikan += d.Perbaikan;
+                    totalSisa += sisa;
+                } else {
+                    csv += `${bulan},"0","0","0","0","0","0"\n`;
+                }
+            });
+            
+            // Total
+            csv += '\n';
+            csv += `TOTAL TAHUN ${selectedYear},`;
+            csv += `"${formatAngka(totalPendapatan)}",`;
+            csv += `"${formatAngka(totalKasMasjid)}",`;
+            csv += `"${formatAngka(totalListrik)}",`;
+            csv += `"${formatAngka(totalUpahKerja)}",`;
+            csv += `"${formatAngka(totalPerbaikan)}",`;
+            csv += `"${formatAngka(totalSisa)}"\n`;
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rekap-pdam-${selectedYear}.csv`;
+            a.click();
+        }
+
+        function render() {
+            const rekap = getRekapBulanan(selectedYear);
+            const rekapTahunan = getRekapTahunan(selectedYear);
+            const availableYears = getAvailableYears();
+            const app = document.getElementById('app');
+            
+            app.innerHTML = `
+                <div id="installBanner" class="install-banner">
+                    <h2>📱 Install Aplikasi PDAM Keuangan</h2>
+                    <p>Install aplikasi ini di handphone Anda untuk akses lebih cepat dan bisa offline!</p>
+                    <button onclick="installApp()">Install Sekarang</button>
+                </div>
+                
+                <div class="container">
+                    <div class="header">
+                        <h1>Sistem Keuangan PDAM Rancakalong</h1>
+                        <p>Pencatatan keuangan yang mudah dan praktis</p>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-card green">
+                            <p>Total Pendapatan</p>
+                            <h2>${formatRupiah(getTotalPendapatan())}</h2>
+                        </div>
+                        <div class="stat-card red">
+                            <p>Total Pengeluaran</p>
+                            <h2>${formatRupiah(getTotalPengeluaran())}</h2>
+                        </div>
+                        <div class="stat-card blue">
+                            <p>Saldo Akhir</p>
+                            <h2>${formatRupiah(getSaldo())}</h2>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="tabs">
+                            <button class="tab ${activeTab === 'transaksi' ? 'active' : ''}" onclick="setTab('transaksi')">Input Transaksi</button>
+                            <button class="tab ${activeTab === 'tahunan' ? 'active' : ''}" onclick="setTab('tahunan')">Rekap Tahunan</button>
+                            <button class="tab ${activeTab === 'rekap' ? 'active' : ''}" onclick="setTab('rekap')">Rekap Bulanan</button>
+                            <button class="tab ${activeTab === 'riwayat' ? 'active' : ''}" onclick="setTab('riwayat')">Riwayat</button>
+                        </div>
+
+                        <div class="content">
+                            ${activeTab === 'transaksi' ? `
+                                <div class="form-group">
+                                    <label>Tanggal</label>
+                                    <input type="date" id="tanggal" value="${new Date().toISOString().split('T')[0]}">
+                                </div>
+                                <div class="form-group">
+                                    <label>Kategori</label>
+                                    <select id="kategori">
+                                        ${kategoriList.map(k => `<option value="${k}">${k}</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Nominal (Rp)</label>
+                                    <input type="number" id="nominal" placeholder="0">
+                                </div>
+                                <div class="form-group">
+                                    <label>Keterangan</label>
+                                    <input type="text" id="keterangan" placeholder="Keterangan transaksi...">
+                                </div>
+                                <button class="btn btn-primary" onclick="tambahTransaksi()">
+                                    ➕ Tambah Transaksi
+                                </button>
+                            ` : ''}
+
+                            ${activeTab === 'tahunan' ? `
+                                <div class="year-selector">
+                                    <label style="font-weight: 600;">Pilih Tahun:</label>
+                                    <select onchange="changeYear(this.value)">
+                                        ${availableYears.length === 0 ? 
+                                            `<option>${new Date().getFullYear()}</option>` :
+                                            availableYears.map(y => `<option value="${y}" ${y === selectedYear ? 'selected' : ''}>${y}</option>`).join('')
+                                        }
+                                    </select>
+                                    <button class="btn btn-success" onclick="exportCSV()" style="width: auto; padding: 10px 24px; margin-left: auto;">
+                                        📥 Export CSV
+                                    </button>
+                                </div>
+
+                                ${Object.keys(rekap).length === 0 ? 
+                                    '<p style="text-align: center; padding: 32px; color: #6B7280;">Belum ada data untuk tahun ' + selectedYear + '</p>' :
+                                    `
+                                    <div class="summary-card">
+                                        <h2 style="font-size: 24px; margin-bottom: 8px;">📊 Ringkasan Tahun ${selectedYear}</h2>
+                                        <p style="opacity: 0.9; margin-bottom: 16px;">Total transaksi sepanjang tahun</p>
+                                        <div class="summary-grid">
+                                            <div class="summary-item">
+                                                <p>Total Pendapatan</p>
+                                                <h3>${formatRupiah(rekapTahunan.totalPendapatan)}</h3>
+                                            </div>
+                                            <div class="summary-item">
+                                                <p>Total Pengeluaran</p>
+                                                <h3>${formatRupiah(rekapTahunan.totalPengeluaran)}</h3>
+                                            </div>
+                                            <div class="summary-item">
+                                                <p>Sisa Tahun Ini</p>
+                                                <h3>${formatRupiah(rekapTahunan.sisa)}</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div style="overflow-x: auto;">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Bulan</th>
+                                                    <th style="text-align: right;">Pendapatan</th>
+                                                    <th style="text-align: right;">Kas Masjid</th>
+                                                    <th style="text-align: right;">Listrik</th>
+                                                    <th style="text-align: right;">Upah Kerja</th>
+                                                    <th style="text-align: right;">Perbaikan</th>
+                                                    <th style="text-align: right;"><strong>Sisa</strong></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${bulanList.map(bulan => {
+                                                    const d = rekap[bulan] || { Pendapatan: 0, 'Kas Masjid': 0, Listrik: 0, 'Upah Kerja': 0, Perbaikan: 0 };
+                                                    const sisa = d.Pendapatan - (d['Kas Masjid'] + d.Listrik + d['Upah Kerja'] + d.Perbaikan);
+                                                    const hasData = rekap[bulan];
+                                                    return `
+                                                        <tr style="${!hasData ? 'opacity: 0.4;' : ''}">
+                                                            <td><strong>${bulan}</strong></td>
+                                                            <td style="text-align: right; color: #10B981;">${formatRupiah(d.Pendapatan)}</td>
+                                                            <td style="text-align: right;">${formatRupiah(d['Kas Masjid'])}</td>
+                                                            <td style="text-align: right;">${formatRupiah(d.Listrik)}</td>
+                                                            <td style="text-align: right;">${formatRupiah(d['Upah Kerja'])}</td>
+                                                            <td style="text-align: right;">${formatRupiah(d.Perbaikan)}</td>
+                                                            <td style="text-align: right; color: #3B82F6;"><strong>${formatRupiah(sisa)}</strong></td>
+                                                        </tr>
+                                                    `;
+                                                }).join('')}
+                                                <tr style="background: #F3F4F6; font-weight: bold;">
+                                                    <td>TOTAL ${selectedYear}</td>
+                                                    <td style="text-align: right; color: #10B981;">${formatRupiah(rekapTahunan.Pendapatan)}</td>
+                                                    <td style="text-align: right;">${formatRupiah(rekapTahunan['Kas Masjid'])}</td>
+                                                    <td style="text-align: right;">${formatRupiah(rekapTahunan.Listrik)}</td>
+                                                    <td style="text-align: right;">${formatRupiah(rekapTahunan['Upah Kerja'])}</td>
+                                                    <td style="text-align: right;">${formatRupiah(rekapTahunan.Perbaikan)}</td>
+                                                    <td style="text-align: right; color: #3B82F6; font-size: 18px;">${formatRupiah(rekapTahunan.sisa)}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    `
+                                }
+                            ` : ''}
+
+                            ${activeTab === 'rekap' ? `
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+                                    <div style="display: flex; gap: 12px; align-items: center;">
+                                        <label style="font-weight: 600;">Tahun:</label>
+                                        <select onchange="changeYear(this.value)" style="padding: 8px 16px; border: 1px solid #D1D5DB; border-radius: 6px;">
+                                            ${availableYears.length === 0 ? 
+                                                `<option>${new Date().getFullYear()}</option>` :
+                                                availableYears.map(y => `<option value="${y}" ${y === selectedYear ? 'selected' : ''}>${y}</option>`).join('')
+                                            }
+                                        </select>
+                                    </div>
+                                    <button class="btn btn-success" onclick="exportCSV()" style="width: auto; padding: 12px 24px;">
+                                        📥 Export CSV
+                                    </button>
+                                </div>
+                                <div style="overflow-x: auto;">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Bulan</th>
+                                                <th style="text-align: right;">Pendapatan</th>
+                                                <th style="text-align: right;">Kas Masjid</th>
+                                                <th style="text-align: right;">Listrik</th>
+                                                <th style="text-align: right;">Upah Kerja</th>
+                                                <th style="text-align: right;">Perbaikan</th>
+                                                <th style="text-align: right;"><strong>Sisa</strong></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${Object.keys(rekap).length === 0 ? 
+                                                '<tr><td colspan="7" style="text-align: center; padding: 32px; color: #6B7280;">Belum ada data transaksi untuk tahun ' + selectedYear + '</td></tr>' :
+                                                Object.keys(rekap).map(bulan => {
+                                                    const d = rekap[bulan];
+                                                    const sisa = d.Pendapatan - (d['Kas Masjid'] + d.Listrik + d['Upah Kerja'] + d.Perbaikan);
+                                                    return `
+                                                        <tr>
+                                                            <td><strong>${bulan}</strong></td>
+                                                            <td style="text-align: right; color: #10B981;">${formatRupiah(d.Pendapatan)}</td>
+                                                            <td style="text-align: right;">${formatRupiah(d['Kas Masjid'])}</td>
+                                                            <td style="text-align: right;">${formatRupiah(d.Listrik)}</td>
+                                                            <td style="text-align: right;">${formatRupiah(d['Upah Kerja'])}</td>
+                                                            <td style="text-align: right;">${formatRupiah(d.Perbaikan)}</td>
+                                                            <td style="text-align: right; color: #3B82F6;"><strong>${formatRupiah(sisa)}</strong></td>
+                                                        </tr>
+                                                    `;
+                                                }).join('')
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            ` : ''}
+
+                            ${activeTab === 'riwayat' ? `
+                                <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 16px;">Riwayat Transaksi</h2>
+                                ${transaksi.length === 0 ? 
+                                    '<p style="text-align: center; padding: 32px; color: #6B7280;">Belum ada transaksi</p>' :
+                                    [...transaksi].reverse().map(t => `
+                                        <div class="transaction-item">
+                                            <div style="flex: 1;">
+                                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 4px; flex-wrap: wrap;">
+                                                    <span class="badge ${t.kategori === 'Pendapatan' ? 'green' : 'red'}">${t.kategori}</span>
+                                                    <span style="font-size: 14px; color: #6B7280;">${t.tanggal}</span>
+                                                </div>
+                                                <p style="color: #374151;">${t.keterangan || '-'}</p>
+                                            </div>
+                                            <div style="display: flex; align-items: center; gap: 16px;">
+                                                <span style="font-size: 18px; font-weight: bold; color: ${t.kategori === 'Pendapatan' ? '#10B981' : '#EF4444'};">
+                                                    ${t.kategori === 'Pendapatan' ? '+' : '-'} ${formatRupiah(t.nominal)}
+                                                </span>
+                                                <button class="btn-danger" onclick="hapusTransaksi(${t.id})">🗑️</button>
+                                            </div>
+                                        </div>
+                                    `).join('')
+                                }
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>📝 Panduan Penggunaan</h3>
+                        <ul>
+                            <li><strong>Input Transaksi:</strong> Tambahkan pemasukan atau pengeluaran harian</li>
+                            <li><strong>Rekap Tahunan:</strong> Lihat ringkasan lengkap 1 tahun dengan semua bulan</li>
+                            <li><strong>Rekap Bulanan:</strong> Lihat detail per bulan yang ada transaksi</li>
+                            <li><strong>Export CSV:</strong> Download dalam format rapi dan mudah dibaca di Excel</li>
+                            <li><strong>Data tersimpan otomatis</strong> di perangkat Anda</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setTab(tab) {
+            activeTab = tab;
+            render();
+        }
+
+        function changeYear(year) {
+            selectedYear = parseInt(year);
+            render();
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
